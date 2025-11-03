@@ -12,28 +12,34 @@ namespace UDiskManage.Model
         public string Message { get; set; }
         public object Data { get; set; }
     }
- 
+    public class ApiResponse<T>
+    {
+        public string Status { get; set; }
+        public string Message { get; set; }
+        public T Data { get; set; }
+    }
+
     public class PageResult<T >  
     {
         /// <summary>
-        /// 当前页数据
+        /// Datos de la página actua
         /// </summary>
         public List<T> data { get; set; } = null; 
 
         public string status { get; set; }
-        public string message { get; set; } 
+        public string message { get; set; }
         /// <summary>
-        /// 数据总量
+        /// Cantidad total de datos
         /// </summary>
         public int total { get; set; }
 
         /// <summary>
-        /// 当前页号（从1开始）
+        /// Número de la página actual (comenzando desde 1)
         /// </summary>
         public int pageNo { get; set; }
 
         /// <summary>
-        /// 每页数据量
+        /// Cantidad de datos por página
         /// </summary>
         public int pageSize { get; set; }
     }

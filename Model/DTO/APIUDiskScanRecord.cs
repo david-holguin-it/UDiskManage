@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace UDiskManage.Model.DTO
 {
-    public class API_UDiskScanRecordDTO
+    public class APIUDiskScanRecord
     {
         /// <summary>
         /// PlantArea
@@ -23,6 +23,7 @@ namespace UDiskManage.Model.DTO
         public string ScanResult { get; set; }
 
         public string ScanDetail { get; set; }
+        public string Cdt { get; set; }
         /// <summary>
         /// 注册PC
         /// </summary>

@@ -42,9 +42,9 @@ namespace UDiskManage
             dt.Columns.Add("KeepName");
             dt.Columns.Add("KeepDep");
             dt.Columns.Add("KeepTel");
-         //   dt.Columns.Add("Status");
+            //   dt.Columns.Add("Status");
             dt.Columns.Add("StatusName");
-           // dt.Columns.Add("DataStatus");
+            // dt.Columns.Add("DataStatus");
             dt.Columns.Add("Cdt");
             dt.Columns.Add("CreateMachine");
         }
@@ -548,7 +548,7 @@ namespace UDiskManage
             DataView dv = dt.Copy().DefaultView;
             if (dv == null) return;
             if (txtFilter.Text == "")
-            { 
+            {
             }
             else
             {
@@ -581,14 +581,45 @@ namespace UDiskManage
                 dr[dr.Table.Columns["KeepDep"]] = u.KeepDep;
                 dr[dr.Table.Columns["KeepTel"]] = u.KeepTel;
                 dr[dr.Table.Columns["Utag"]] = u.Utag;
-             //   dr[dr.Table.Columns["Status"]] = u.Status;
+                //   dr[dr.Table.Columns["Status"]] = u.Status;
                 dr[dr.Table.Columns["StatusName"]] = u.StatusName;
-             //   dr[dr.Table.Columns["DataStatus"]] = u.DataStatus;
+                //   dr[dr.Table.Columns["DataStatus"]] = u.DataStatus;
                 dr[dr.Table.Columns["Cdt"]] = u.Cdt;
                 dr[dr.Table.Columns["CreateMachine"]] = u.CreateMachine;
                 dt.Rows.Add(dr);
             }
             dataGridView1.DataSource = dt;
+        }
+
+        private void toolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.SelectedRows.Count == 1)
+            {
+                string uDiskID = dataGridView1.SelectedRows[0].Cells["ID"].Value.ToString();
+                string uDiskSerial = dataGridView1.SelectedRows[0].Cells["UdiskSerialNo"].Value.ToString();
+                if (MessageBox.Show("Are you sure you want to remove this USB?", "Warning!", MessageBoxButtons.OKCancel) != DialogResult.OK) return;
+                // Call API to remove
+                ApiHelper.DeleteUDisk("IMP", uDiskSerial);
+            }
+        }
+
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                dataGridView1.Rows[e.RowIndex].Selected = true;
+            }
+            if (e.RowIndex >= 0 && e.RowIndex < dataGridView1.Rows.Count)
+            {
+                var columnIndex = dataGridView1.Columns["UdiskSerialNo"]?.Index;
+                if (columnIndex != null)
+                {
+                    string uSerial = dataGridView1.Rows[e.RowIndex].Cells["UdiskSerialNo"].Value.ToString();
+                    History history = new History();
+                    history.GetData("IMP",uSerial);
+                    history.ShowDialog();
+                }
+            } 
         }
     }
 }

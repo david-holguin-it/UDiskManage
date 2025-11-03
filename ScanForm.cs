@@ -23,16 +23,16 @@ namespace UDiskManage
 
         private void btnSubmit_Click(object sender, EventArgs e)
         {
-            //如果lbScanUDiskID.Text 不为空
+            //Si lbScanUDiskID.Text no está vacío
             if (!string.IsNullOrEmpty(lbScanUDiskID.Text))
             {
-                //如果bScanResult.Text 不为空
+                //Si bScanResult.Text no está vacío
                 if (!string.IsNullOrEmpty(cbScanResult.SelectedItem.ToString()))
                 {
-                    //将杀毒结果提交到API
+                    //Enviar los resultados del antivirus a la API
                     string scanresult = cbScanResult.SelectedItem.ToString();
                     
-                    API_UDiskScanRecordDTO rs=new API_UDiskScanRecordDTO
+                    APIUDiskScanRecord rs=new APIUDiskScanRecord
                     {
                         UdiskSerialNo = lbScanUDiskID.Text,
                         ScanResult = scanresult,

@@ -6,6 +6,7 @@ using System.Linq;
 using System.Net;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 using UDiskManage.Model;
 using UDiskManage.Model.DTO;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement; 
@@ -13,12 +14,12 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 namespace UDiskManage.Utils
 {
     /// <summary>
-    /// 这个帮助类是用来处理API请求的 
+    /// Esta clase de ayuda se utiliza para manejar solicitudes a la API
     /// </summary>
     public static class ApiHelper
     {
         /// <summary>
-        /// 读取App.config 中的API地址
+        /// Leer la dirección del API desde el archivo App.config
         /// </summary>
         public static string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["ApiUrl"]; 
         public static string PlantArea = System.Configuration.ConfigurationManager.AppSettings["PlantArea"]; 
@@ -100,7 +101,7 @@ namespace UDiskManage.Utils
            
         }
         /// <summary>
-        /// 注册U盘
+        /// Registrar el USB
         /// </summary>
         /// <param name="param"></param>
         /// <param name="message"></param>
@@ -125,7 +126,7 @@ namespace UDiskManage.Utils
         }
 
         /// <summary>
-        /// U盘出库
+        /// Salida de USB del almacén
         /// </summary>
         /// <param name="param"></param>
         /// <param name="message"></param>
@@ -149,7 +150,7 @@ namespace UDiskManage.Utils
             }
         }
         /// <summary>
-        /// U盘返仓
+        /// Devolver el USB al almacén
         /// </summary>
         /// <param name="param"></param>
         /// <param name="message"></param>
@@ -174,7 +175,7 @@ namespace UDiskManage.Utils
         }
 
         /// <summary>
-        /// 根据UDiskSerialNo 获取 U 盘信息
+        /// Obtener la información del USB según el número de serie (UDiskSerialNo)
         /// </summary>
         /// <param name="uDiskSerialNo"></param>
         /// <param name="message"></param>
@@ -217,12 +218,12 @@ namespace UDiskManage.Utils
         }
 
         /// <summary>
-        /// 上传U 盘查杀记录
+        /// Subir el registro de escaneo del USB
         /// </summary>
         /// <param name="param"></param>
         /// <param name="message"></param>
         /// <returns></returns>
-        public static string UDiskScanRecord(API_UDiskScanRecordDTO param, ref string message)
+        public static string UDiskScanRecord(APIUDiskScanRecord param, ref string message)
         {
             string result = "";
             param.PlantArea = PlantArea;
@@ -286,5 +287,94 @@ namespace UDiskManage.Utils
             }
         }
 
+        public static ApiUdisk DeleteUDisk(string plant, string uDiskSerialNo) { 
+        
+            ApiUdisk udisk = new ApiUdisk();
+            string result = "";
+            var query = new
+            {
+                PlantArea = plant,
+                uDiskSerialNo = uDiskSerialNo 
+            };
+            string jsonArrayString = JsonConvert.SerializeObject(query);
+            byte[] byteArray = Encoding.UTF8.GetBytes(jsonArrayString); //json 
+            bool request = HttpPost("api/UDiskManage/DeleteUDisk", byteArray, ref result);
+            if (request)
+            {
+                ApiResult jsonResponse = JsonConvert.DeserializeObject<ApiResult>(result);  
+            }
+            return null;
+
+        }
+
+        public static PageResult<APIUDiskInOutRecord> UDiskInOutRegisters(string plant, string uDiskSerialNo)
+        {
+            string message = "";
+            string result = "";
+            var query = new
+            {
+                PageNo = 1,
+                PageSize = 1000,
+                PlantArea = plant,
+                UdiskSerialNo = uDiskSerialNo
+            };     
+            string jsonArrayString = JsonConvert.SerializeObject(query);
+            byte[] byteArray = Encoding.UTF8.GetBytes(jsonArrayString); //json 
+            bool request = HttpPost("api/UDiskManage/GetUDiskOutRecord", byteArray, ref result);
+            if (request)
+            {
+                ApiResult jsonResponse = JsonConvert.DeserializeObject<ApiResult>(result);
+
+                if (jsonResponse.Status == "200")
+                {
+                    message = $"Query {plant} Information Success!";
+                    try
+                    {
+                        PageResult<APIUDiskInOutRecord> jsonResponse2 = JsonConvert.DeserializeObject<PageResult<APIUDiskInOutRecord>>(jsonResponse.Data.ToString() );
+                        //    PageResult jsonResponse2 = JsonConvert.DeserializeObject<PageResult<>>(jsonResponse.Data.ToString()); 
+                        //   PageResult<ApiUdisk> jsonResponse3 = JsonConvert.DeserializeObject<PageResult<ApiUdisk>>(jsonResponse2.Data.ToString()); 
+                        //    PageResult<ApiUdisk> udisk = JsonConvert.DeserializeObject<PageResult<ApiUdisk>>(jsonResponse2.Data.ToString());
+                        return jsonResponse2;
+                    }
+                    catch (Exception ex)
+                    {
+                        message = message + "\n" + ex.Message;
+                        return null;
+                    }
+                }
+                else
+                {
+                    message = jsonResponse.Message;
+                    return null;
+                }
+            }
+            else
+            {
+                message = result;
+                return null;
+            }
+
+        }
+        public static PageResult<APIUDiskScanRecord> UDiskScanRegisters(string plant, string uDiskSerialNo) { 
+            ApiUdisk udisk = new ApiUdisk();
+            string result = "";
+            var query = new
+            {
+                PageNo = 1,
+                PageSize =1000,
+                PlantArea = plant,
+                UdiskSerialNo = uDiskSerialNo
+            };
+            string jsonArrayString = JsonConvert.SerializeObject(query);
+            byte[] byteArray = Encoding.UTF8.GetBytes(jsonArrayString); //json 
+            bool request = HttpPost("api/UDiskManage/GetUDiskScanRecord", byteArray, ref result);
+            if (request)
+            {
+                ApiResponse<PageResult<APIUDiskScanRecord>> jsonResponse = JsonConvert.DeserializeObject<ApiResponse<PageResult<APIUDiskScanRecord>>>(result);
+                var response =  jsonResponse.Data ;
+                return response; 
+            }
+            return null;
+        }
     }
 }
