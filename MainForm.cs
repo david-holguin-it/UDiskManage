@@ -567,6 +567,7 @@ namespace UDiskManage
 
             string msg = "";
             dataGridView1.DataSource = null;
+            dt.Rows.Clear();
             List<ApiUdisk> uDiskInfo = ApiHelper.GetUDiskList("IMP", ref msg);
             foreach (ApiUdisk u in uDiskInfo)
             {
