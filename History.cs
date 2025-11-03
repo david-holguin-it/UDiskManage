@@ -81,7 +81,7 @@ namespace UDiskManage
                     row["Cdt"] = uDiskInfo.Cdt ?? "";
                     dtInOut.Rows.Add(row);
                 }  
-            dtgvInOut.DataSource = dtInOut;
+                dtgvInOut.DataSource = dtInOut;
         }
         private void getScanHistory(string plant, string uSerial)
         {

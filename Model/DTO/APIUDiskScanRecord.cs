@@ -12,9 +12,9 @@ namespace UDiskManage.Model.DTO
         /// PlantArea
         /// </summary>
         public string PlantArea { get; set; }
-           /// <summary>
-      /// U盘硬件ID
-      /// </summary>
+        /// <summary>
+        /// ID hardware del USB
+        /// </summary>
         public string UdiskSerialNo { get; set; }
 
         public DateTime ScanSTime { get; set; }
@@ -25,7 +25,7 @@ namespace UDiskManage.Model.DTO
         public string ScanDetail { get; set; }
         public string Cdt { get; set; }
         /// <summary>
-        /// 注册PC
+        /// RegistrarPC
         /// </summary>
         public string CreateMachine { get; set; }
     }
