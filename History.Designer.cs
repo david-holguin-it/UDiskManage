@@ -75,6 +75,7 @@
             this.dtgvInOut.RowHeadersWidth = 102;
             this.dtgvInOut.Size = new System.Drawing.Size(2097, 1001);
             this.dtgvInOut.TabIndex = 0;
+            this.dtgvInOut.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dtgvInOut_CellContentClick);
             // 
             // tabPage2
             // 

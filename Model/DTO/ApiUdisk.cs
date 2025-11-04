@@ -7,69 +7,69 @@ using System.Threading.Tasks;
 namespace UDiskManage.Model.DTO
 {
     public class ApiUdisk
-    { 
+    {
         /// <summary>
-      /// 主键ID
-      /// </summary>
+        /// D de clave primaria
+        /// </summary>
         public long Id { get; set; }
 
         /// <summary>
-        /// U盘硬件ID
+        /// ID de hardware del USB
         /// </summary>
         public string UdiskSerialNo { get; set; }
 
         /// <summary>
-        /// U盘类型
+        /// tipo de memoria USB
         /// </summary>
         public string Utype { get; set; }
 
         /// <summary>
-        /// 注册日期
+        /// fecha de registro
         /// </summary>
         public DateTime RegisterDate { get; set; }
 
         /// <summary>
-        /// 领取日期
+        /// fecha de recepción
         /// </summary>
         public DateTime? GetDate { get; set; }
 
         /// <summary>
-        /// 保管人工号
+        /// ID del responsable de custodia
         /// </summary>
         public string KeepBadge { get; set; }
 
         /// <summary>
-        /// 保管人姓名
+        /// nombre del responsable de custodia
         /// </summary>
         public string KeepName { get; set; }
 
         /// <summary>
-        /// 保管人部门
+        /// departamento al que pertenece la persona encargada de custodiar un objeto, documento o equipo
         /// </summary>
         public string KeepDep { get; set; }
 
         /// <summary>
-        /// 保管人电话
+        /// número de contacto de la persona encargada de custodiar un objeto, documento o equipo
         /// </summary>
         public string KeepTel { get; set; }
 
         /// <summary>
-        /// U盘标签
+        /// label del USB
         /// </summary>
         public string Utag { get; set; }
 
         /// <summary>
-        /// 状态
+        /// estado
         /// </summary>
         public string Status { get; set; }
 
         /// <summary>
-        /// 状态名称
+        /// nombre del estado
         /// </summary>
         public string StatusName { get; set; }
 
         /// <summary>
-        /// 数据状态
+        /// estado de los datos
         /// </summary>
         public int DataStatus { get; set; }
 

@@ -116,5 +116,10 @@ namespace UDiskManage
             }
             dtgvScanHistory.DataSource = dtScan;
         }
+
+        private void dtgvInOut_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
     }
 }

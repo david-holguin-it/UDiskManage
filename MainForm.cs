@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Configuration;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using System.Reflection.Emit;
@@ -67,6 +69,7 @@ namespace UDiskManage
 
                 API_UDiskInfoDTO diskInfoDTO = new API_UDiskInfoDTO
                 {
+                    PlantArea = System.Configuration.ConfigurationManager.AppSettings["PlantArea"],
                     UdiskSerialNo = _uDiskID,
                     Utype = rdUdiskType.Text,
                     CreateMachine = _computerName,
@@ -568,7 +571,7 @@ namespace UDiskManage
             string msg = "";
             dataGridView1.DataSource = null;
             dt.Rows.Clear();
-            List<ApiUdisk> uDiskInfo = ApiHelper.GetUDiskList("IMP", ref msg);
+            List<ApiUdisk> uDiskInfo = ApiHelper.GetUDiskList(System.Configuration.ConfigurationManager.AppSettings["PlantArea"], ref msg);
             foreach (ApiUdisk u in uDiskInfo)
             {
                 DataRow dr = dt.NewRow();
@@ -600,7 +603,7 @@ namespace UDiskManage
                 string uDiskSerial = dataGridView1.SelectedRows[0].Cells["UdiskSerialNo"].Value.ToString();
                 if (MessageBox.Show("Are you sure you want to remove this USB?", "Warning!", MessageBoxButtons.OKCancel) != DialogResult.OK) return;
                 // Call API to remove
-                ApiHelper.DeleteUDisk("IMP", uDiskSerial);
+                ApiHelper.DeleteUDisk(System.Configuration.ConfigurationManager.AppSettings["PlantArea"], uDiskSerial);
             }
         }
 
@@ -617,10 +620,18 @@ namespace UDiskManage
                 {
                     string uSerial = dataGridView1.Rows[e.RowIndex].Cells["UdiskSerialNo"].Value.ToString();
                     History history = new History();
-                    history.GetData("IMP",uSerial);
+                    history.GetData(System.Configuration.ConfigurationManager.AppSettings["PlantArea"], uSerial);
                     history.ShowDialog();
                 }
             } 
+        }
+
+        private void editConfigFileToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            //    Config cfgFrm = new Config();
+          //   cfgFrm.ShowDialog();
+            string rutaConfig = AppDomain.CurrentDomain.SetupInformation.ConfigurationFile;
+            Process.Start("explorer.exe", "/select," + rutaConfig);
         }
     }
 }
