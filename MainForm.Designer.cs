@@ -1081,7 +1081,7 @@
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
             this.menuStrip1.Padding = new System.Windows.Forms.Padding(16, 5, 0, 5);
-            this.menuStrip1.Size = new System.Drawing.Size(1917, 55);
+            this.menuStrip1.Size = new System.Drawing.Size(1917, 60);
             this.menuStrip1.TabIndex = 7;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -1090,7 +1090,7 @@
             this.文件FileToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.退出ExitToolStripMenuItem});
             this.文件FileToolStripMenuItem.Name = "文件FileToolStripMenuItem";
-            this.文件FileToolStripMenuItem.Size = new System.Drawing.Size(87, 45);
+            this.文件FileToolStripMenuItem.Size = new System.Drawing.Size(87, 50);
             this.文件FileToolStripMenuItem.Text = "File";
             // 
             // 退出ExitToolStripMenuItem
@@ -1106,7 +1106,7 @@
             this.englishToolStripMenuItem,
             this.中文简体ToolStripMenuItem});
             this.languageToolStripMenuItem.Name = "languageToolStripMenuItem";
-            this.languageToolStripMenuItem.Size = new System.Drawing.Size(172, 45);
+            this.languageToolStripMenuItem.Size = new System.Drawing.Size(172, 50);
             this.languageToolStripMenuItem.Text = "Language";
             // 
             // englishToolStripMenuItem
@@ -1128,7 +1128,7 @@
             this.configurationToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.editConfigFileToolStripMenuItem});
             this.configurationToolStripMenuItem.Name = "configurationToolStripMenuItem";
-            this.configurationToolStripMenuItem.Size = new System.Drawing.Size(149, 45);
+            this.configurationToolStripMenuItem.Size = new System.Drawing.Size(149, 50);
             this.configurationToolStripMenuItem.Text = "Settings";
             // 
             // editConfigFileToolStripMenuItem

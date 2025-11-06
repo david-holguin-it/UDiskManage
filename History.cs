@@ -61,23 +61,23 @@ namespace UDiskManage
                 if (uDiskInfo != null && uDiskInfo.Id != 0)
                 {   
                      DataRow row = dtInOut.NewRow();
-                    row["ID"] = uDiskInfo.Id.ToString() ?? "";
-                    row["PlantArea"] = uDiskInfo.PlantArea ?? "";
-                    row["UDiskSerialNo"] = uDiskInfo.UdiskSerialNo ?? "";
-                    row["OpType"] = uDiskInfo.OpType  ?? "";
-                    row["OldKeepBadge"] = uDiskInfo.OldKeepBadge ??"";
-                    row["OldKeepName"] = uDiskInfo.OldKeepName ??"";
-                    row["OldKeepDep"] = uDiskInfo.OldKeepDep  ?? "";
-                    row["OldKeepTel"] = uDiskInfo.OldKeepTel  ?? "";
-                    row["OldStatus"] = uDiskInfo.OldStatus  ?? ""; ;
-                    row["OldStatusName"] = uDiskInfo.OldStatusName  ?? "";
-                    row["NewKeepBadge"] = uDiskInfo.NewKeepBadge ?? "";
-                    row["NewKeepName"] = uDiskInfo.NewKeepName ?? "";
-                    row["NewKeepDep"] = uDiskInfo.NewKeepDep  ?? "";
-                    row["NewKeepTel"] = uDiskInfo.NewKeepTel  ?? "";
-                    row["NewStatus"] = uDiskInfo.NewStatus  ?? "";
-                    row["NewStatusName"] = uDiskInfo.NewStatusName ?? "";
-                    row["CreateMachine"] = uDiskInfo.CreateMachine ?? "";
+                    row["ID"] =             uDiskInfo.Id.ToString() ?? "";
+                    row["PlantArea"] =      uDiskInfo.PlantArea ?? "";
+                    row["UDiskSerialNo"] =  uDiskInfo.UdiskSerialNo ?? "";
+                    row["OpType"] =         uDiskInfo.OpType  ?? "";
+                    row["OldKeepBadge"] =   uDiskInfo.OldKeepBadge ??"";
+                    row["OldKeepName"] =    uDiskInfo.OldKeepName ??"";
+                    row["OldKeepDep"] =     uDiskInfo.OldKeepDep  ?? "";
+                    row["OldKeepTel"] =     uDiskInfo.OldKeepTel  ?? "";
+                    row["OldStatus"] =      uDiskInfo.OldStatus  ?? ""; ;
+                    row["OldStatusName"] =  uDiskInfo.OldStatusName  ?? "";
+                    row["NewKeepBadge"] =   uDiskInfo.NewKeepBadge ?? "";
+                    row["NewKeepName"] =    uDiskInfo.NewKeepName ?? "";
+                    row["NewKeepDep"] =     uDiskInfo.NewKeepDep  ?? "";
+                    row["NewKeepTel"] =     uDiskInfo.NewKeepTel  ?? "";
+                    row["NewStatus"] =      uDiskInfo.NewStatus  ?? "";
+                    row["NewStatusName"] =  uDiskInfo.NewStatusName ?? "";
+                    row["CreateMachine"] =  uDiskInfo.CreateMachine ?? "";
                     row["Cdt"] = uDiskInfo.Cdt ?? "";
                     dtInOut.Rows.Add(row);
                 }  
@@ -103,14 +103,14 @@ namespace UDiskManage
                 foreach (var record in uDiskScanInfo.data)
                 {
                     DataRow row = dtScan.NewRow();
-                    row["PlantArea"] = record.PlantArea??"";
-                    row["UdiskSerialNo"] = record.UdiskSerialNo??"";
-                    row["ScanSTime"] = record.ScanSTime.ToString();
-                    row["ScanEtime"] = record.ScanEtime.ToString();
-                    row["ScanResult"] = record.ScanResult ?? "";
-                    row["ScanDetail"] = record.ScanDetail ?? "";
-                    row["CreateMachine"] = record.CreateMachine ?? "";
-                    row["Cdt"] = record.Cdt ?? "";
+                    row["PlantArea"] =      record.PlantArea ?? "";
+                    row["UdiskSerialNo"] =  record.UdiskSerialNo ?? "";
+                    row["ScanSTime"] =      record.ScanSTime.ToString();
+                    row["ScanEtime"] =      record.ScanEtime.ToString();
+                    row["ScanResult"] =     record.ScanResult ?? "";
+                    row["ScanDetail"] =     record.ScanDetail ?? "";
+                    row["CreateMachine"] =  record.CreateMachine ?? "";
+                    row["Cdt"] =            record.Cdt ?? "";
                     dtScan.Rows.Add(row);
                 }
             }
