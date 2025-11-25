@@ -57,7 +57,6 @@
             this.lbScanUDiskID = new System.Windows.Forms.Label();
             this.label34 = new System.Windows.Forms.Label();
             this.label35 = new System.Windows.Forms.Label();
-            this.btnScan = new System.Windows.Forms.Button();
             this.rtLog = new System.Windows.Forms.RichTextBox();
             this.label17 = new System.Windows.Forms.Label();
             this.tabPage3 = new System.Windows.Forms.TabPage();
@@ -314,7 +313,6 @@
             this.tabPage4.Controls.Add(this.btnManScan);
             this.tabPage4.Controls.Add(this.label29);
             this.tabPage4.Controls.Add(this.groupBox5);
-            this.tabPage4.Controls.Add(this.btnScan);
             this.tabPage4.Location = new System.Drawing.Point(10, 48);
             this.tabPage4.Margin = new System.Windows.Forms.Padding(8, 7, 8, 7);
             this.tabPage4.Name = "tabPage4";
@@ -325,7 +323,7 @@
             // 
             // btnManScan
             // 
-            this.btnManScan.Location = new System.Drawing.Point(328, 126);
+            this.btnManScan.Location = new System.Drawing.Point(50, 126);
             this.btnManScan.Margin = new System.Windows.Forms.Padding(8, 7, 8, 7);
             this.btnManScan.Name = "btnManScan";
             this.btnManScan.Size = new System.Drawing.Size(200, 60);
@@ -408,17 +406,6 @@
             this.label35.Size = new System.Drawing.Size(159, 32);
             this.label35.TabIndex = 1;
             this.label35.Text = "U盘硬件ID：";
-            // 
-            // btnScan
-            // 
-            this.btnScan.Location = new System.Drawing.Point(56, 126);
-            this.btnScan.Margin = new System.Windows.Forms.Padding(8, 7, 8, 7);
-            this.btnScan.Name = "btnScan";
-            this.btnScan.Size = new System.Drawing.Size(200, 60);
-            this.btnScan.TabIndex = 7;
-            this.btnScan.Text = "U盘杀毒";
-            this.btnScan.UseVisualStyleBackColor = true;
-            this.btnScan.Click += new System.EventHandler(this.btnScan_Click);
             // 
             // rtLog
             // 
@@ -1022,7 +1009,7 @@
             this.tableLayoutPanel2.ColumnCount = 3;
             this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 7.377049F));
             this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 92.62295F));
-            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 291F));
+            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 292F));
             this.tableLayoutPanel2.Controls.Add(this.label8, 0, 0);
             this.tableLayoutPanel2.Controls.Add(this.txtFilter, 1, 0);
             this.tableLayoutPanel2.Controls.Add(this.btnRefreshTable, 2, 0);
@@ -1081,7 +1068,7 @@
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
             this.menuStrip1.Padding = new System.Windows.Forms.Padding(16, 5, 0, 5);
-            this.menuStrip1.Size = new System.Drawing.Size(1917, 60);
+            this.menuStrip1.Size = new System.Drawing.Size(1917, 55);
             this.menuStrip1.TabIndex = 7;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -1090,7 +1077,7 @@
             this.文件FileToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.退出ExitToolStripMenuItem});
             this.文件FileToolStripMenuItem.Name = "文件FileToolStripMenuItem";
-            this.文件FileToolStripMenuItem.Size = new System.Drawing.Size(87, 50);
+            this.文件FileToolStripMenuItem.Size = new System.Drawing.Size(87, 45);
             this.文件FileToolStripMenuItem.Text = "File";
             // 
             // 退出ExitToolStripMenuItem
@@ -1106,7 +1093,7 @@
             this.englishToolStripMenuItem,
             this.中文简体ToolStripMenuItem});
             this.languageToolStripMenuItem.Name = "languageToolStripMenuItem";
-            this.languageToolStripMenuItem.Size = new System.Drawing.Size(172, 50);
+            this.languageToolStripMenuItem.Size = new System.Drawing.Size(172, 45);
             this.languageToolStripMenuItem.Text = "Language";
             // 
             // englishToolStripMenuItem
@@ -1128,7 +1115,7 @@
             this.configurationToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.editConfigFileToolStripMenuItem});
             this.configurationToolStripMenuItem.Name = "configurationToolStripMenuItem";
-            this.configurationToolStripMenuItem.Size = new System.Drawing.Size(149, 50);
+            this.configurationToolStripMenuItem.Size = new System.Drawing.Size(149, 45);
             this.configurationToolStripMenuItem.Text = "Settings";
             // 
             // editConfigFileToolStripMenuItem
@@ -1228,7 +1215,6 @@
         private System.Windows.Forms.Label lbScanUDiskID;
         private System.Windows.Forms.Label label34;
         private System.Windows.Forms.Label label35;
-        private System.Windows.Forms.Button btnScan;
         private System.Windows.Forms.RichTextBox rtLog;
         private System.Windows.Forms.Label label17;
         private System.Windows.Forms.TabPage tabPage3;

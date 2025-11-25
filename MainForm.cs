@@ -15,6 +15,7 @@ using UDiskManage.Model;
 using UDiskManage.Model.DTO;
 using UDiskManage.Utils;
 using static System.Net.Mime.MediaTypeNames;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 using Application = System.Windows.Forms.Application;
 
 namespace UDiskManage
@@ -67,18 +68,31 @@ namespace UDiskManage
                     return;
                 }
 
+                string Plant = "";
+
+                if (_computerName.Contains("IMP"))
+                {
+                    Plant = "IMP";
+                }
+                else
+                {
+                    Plant = "IMX";
+                }
+
                 API_UDiskInfoDTO diskInfoDTO = new API_UDiskInfoDTO
                 {
-                    PlantArea = System.Configuration.ConfigurationManager.AppSettings["PlantArea"],
+                    PlantArea = Plant,//System.Configuration.ConfigurationManager.AppSettings["PlantArea"],
                     UdiskSerialNo = _uDiskID,
                     Utype = rdUdiskType.Text,
                     CreateMachine = _computerName,
                     UTag = tbUTag.Text.Trim().ToUpper()
                 };
+
                 string result = "";
                 string Status = ApiHelper.RegisterUDiskInfo(diskInfoDTO, ref result);
 
                 LogInfo(result);
+
                 if (Status == "200")
                 {
                     lbRegisterResult.Text = "Success";
@@ -200,28 +214,7 @@ namespace UDiskManage
             }
             this.btnOut.Enabled = true;//按钮禁用
         }
-        /// <summary>
-        ///  
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        private void btnScan_Click(object sender, EventArgs e)
-        {
-            this.btnScan.Enabled = false;
-            if (!string.IsNullOrEmpty(_uDiskID))
-            {
-                LogInfo($"Start Scan {_uDiskID}");
 
-
-
-                LogInfo($"Scan Success {_uDiskID}");
-            }
-            else
-            {
-                LogInfo("Cannot found USB Disk");
-            }
-            this.btnScan.Enabled = true;
-        }
         /// <summary>
         /// Query
         /// </summary>
@@ -317,6 +310,18 @@ namespace UDiskManage
 
         private void btnManScan_Click(object sender, EventArgs e)
         {
+
+            if (_computerName.Contains("IMP"))
+            {
+                Process.Start(@"C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Trend Micro Apex One Security Agent.exe");
+            }
+            else
+            {
+                Process.Start(@"C:\Program Files (x86)\Trend Micro\OfficeScan Client\PccNt.exe");
+            }
+            
+
+
             this.btnManScan.Enabled = false;
             if (!string.IsNullOrEmpty(_uDiskID))
             {
@@ -412,7 +417,6 @@ namespace UDiskManage
                 //---------------
                 label29.Text = "USB Disk Management-USB Disk Antivirus";
 
-                btnScan.Text = "Scan";
                 btnManScan.Text = "Manual Upload";
                 label35.Text = "USB Disk ID：";
                 label34.Text = "Antivirus Result：";
@@ -503,7 +507,6 @@ namespace UDiskManage
                 //---------------
                 label29.Text = "U盘管理-杀毒";
 
-                btnScan.Text = "U盘查杀";
                 btnManScan.Text = "手动上传";
                 label35.Text = "U盘硬件ID：";
                 label34.Text = "杀毒结果：";

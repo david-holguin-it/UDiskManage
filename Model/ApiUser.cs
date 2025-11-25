@@ -16,13 +16,9 @@ namespace UDiskManage.Model
 
         public string ReportTo { get; set; }
 
-        public string Extension { get; set; }
-
-        public string Status1 { get; set; }
 
         public string Gender { get; set; }
 
-        public int Tw { get; set; }
 
         public string DepName { get; set; }
 
